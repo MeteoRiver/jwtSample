@@ -52,7 +52,7 @@ public class RefreshController {
             CustomUserDetails customUserDetails = new CustomUserDetails(user);
 
             String newAccessToken = jwtProvider.generateToken(customUserDetails);
-            String newRefreshToken = jwtProvider.generateRefreshToken(userId, remember);
+            String newRefreshToken = jwtProvider.generateRefreshToken(customUserDetails, remember);
 
             boolean check = rememberSessionService.validateAndRotate(
                     userId,

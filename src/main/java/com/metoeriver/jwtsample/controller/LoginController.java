@@ -42,11 +42,10 @@ public class LoginController {
         }
 
         boolean rememberMe = loginRequest.rememberMe();
-        Long id = user.getId();
         CustomUserDetails customUserDetails = new CustomUserDetails(user);
 
         String accessToken = jwtProvider.generateToken(customUserDetails);
-        String refreshToken = jwtProvider.generateRefreshToken(id, rememberMe);
+        String refreshToken = jwtProvider.generateRefreshToken(customUserDetails, rememberMe);
 
         rememberSessionService.updateSession(user.getId(), refreshToken);
 
